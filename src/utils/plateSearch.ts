@@ -1,7 +1,26 @@
-import type { LicensePlate } from '../types/plate';
+import type {
+  BrowseFilterOptions,
+  LicensePlate,
+  PlateType,
+  SortDirection,
+  SortField,
+} from '../types/plate';
 
-export const MAX_RECENT_SEARCHES = 6;
-export const DEFAULT_RECENT_CODES = ['HL', 'M', 'B', 'HH'];
+export const ALL_PLATE_TYPES: PlateType[] = [
+  'Stadtkreis',
+  'Landkreis',
+  'Historisk / Återinförd',
+  'Specialregplåt',
+];
+
+export const PLATE_TYPE_DESCRIPTIONS: Record<PlateType, string> = {
+  Stadtkreis: 'Kretsfria städer med egen förvaltning och egna regplåtar.',
+  Landkreis: 'Regionala distrikt och landsbygdskretsar i Tysklands förbundsländer.',
+  'Historisk / Återinförd':
+    'Tidigare avskaffade regplåtar (Altkennzeichen) som har återinförts lokalt.',
+  Specialregplåt:
+    'Icke-regionala myndighets-, militär-, polis-, diplomat- och delstatsregplåtar.',
+};
 
 /**
  * Strip diacritics/umlauts for forgiving fallback search (e.g. "Lubeck" -> "lubeck", "Munchen" -> "munchen").
@@ -26,7 +45,7 @@ export function filterPlatePool(
     return [...plates];
   }
   return plates.filter(
-    (p) => !p.isSpecial && p.type !== 'Specialskylt' && p.type !== 'Historisk / Återinförd'
+    (p) => !p.isSpecial && p.type !== 'Specialregplåt' && p.type !== 'Historisk / Återinförd'
   );
 }
 
@@ -108,17 +127,120 @@ export function searchPlates(
 }
 
 /**
- * Sort plates alphabetically by code or city using Swedish collation.
+ * Compare two plates by any supported SortField and SortDirection.
  */
-export function sortPlatesBy(
+export function sortPlates(
   plates: readonly LicensePlate[],
-  field: 'code' | 'city'
+  field: SortField,
+  direction: SortDirection = 'asc'
 ): LicensePlate[] {
+  const factor = direction === 'asc' ? 1 : -1;
   return [...plates].sort((a, b) => {
-    const primary = a[field].localeCompare(b[field], 'sv');
-    if (primary !== 0) return primary;
-    return a.code.localeCompare(b.code, 'sv');
+    let cmp = 0;
+    if (field === 'codeLength') {
+      cmp = a.code.length - b.code.length;
+    } else if (field === 'state') {
+      const stateA = a.state === 'Federal' ? 'Specialregplåtar (Federala)' : a.state;
+      const stateB = b.state === 'Federal' ? 'Specialregplåtar (Federala)' : b.state;
+      cmp = stateA.localeCompare(stateB, 'sv');
+    } else {
+      cmp = a[field].localeCompare(b[field], 'sv');
+    }
+
+    if (cmp !== 0) return cmp * factor;
+    return a.code.localeCompare(b.code, 'sv') * factor;
   });
+}
+
+/**
+ * Apply multi-dimensional filtering (text, states include/exclude, types, code lengths, isSpecial)
+ * and bi-directional sorting across every data property of LicensePlate.
+ */
+export function applyBrowseFiltersAndSort(
+  plates: readonly LicensePlate[],
+  options: BrowseFilterOptions
+): LicensePlate[] {
+  const {
+    textQuery,
+    stateFilterMode,
+    selectedStates,
+    selectedTypes,
+    selectedCodeLengths,
+    specialFilterMode,
+    sortField,
+    sortDirection,
+  } = options;
+
+  const trimmedQuery = textQuery.trim();
+  const normQuery = trimmedQuery ? normalizeText(trimmedQuery) : '';
+  const stateSet = new Set(selectedStates);
+  const typeSet = new Set(selectedTypes);
+  const lengthSet = new Set(selectedCodeLengths);
+
+  const filtered = plates.filter((plate) => {
+    // 1. Text filter across code, city, origin, state, type
+    if (normQuery) {
+      const hay =
+        normalizeText(plate.code) +
+        ' ' +
+        normalizeText(plate.city) +
+        ' ' +
+        normalizeText(plate.origin) +
+        ' ' +
+        normalizeText(plate.state) +
+        ' ' +
+        normalizeText(plate.type);
+      if (!hay.includes(normQuery)) {
+        return false;
+      }
+    }
+
+    // 2. State filter (include only selected states OR exclude selected states)
+    if (stateSet.size > 0) {
+      const inSet = stateSet.has(plate.state);
+      if (stateFilterMode === 'include' && !inSet) return false;
+      if (stateFilterMode === 'exclude' && inSet) return false;
+    }
+
+    // 3. Type filter
+    if (typeSet.size > 0 && !typeSet.has(plate.type)) {
+      return false;
+    }
+
+    // 4. Code length filter (1, 2, or 3 characters)
+    if (lengthSet.size > 0 && !lengthSet.has(plate.code.length)) {
+      return false;
+    }
+
+    // 5. Special flag filter (isSpecial)
+    if (specialFilterMode === 'only' && !plate.isSpecial) {
+      return false;
+    }
+    if (specialFilterMode === 'exclude' && plate.isSpecial) {
+      return false;
+    }
+
+    return true;
+  });
+
+  return sortPlates(filtered, sortField, sortDirection);
+}
+
+/**
+ * Count how many active filter constraints are currently applied in BrowseFilterOptions.
+ */
+export function countActiveBrowseFilters(options: BrowseFilterOptions): number {
+  let count = 0;
+  if (options.textQuery.trim().length > 0) count += 1;
+  if (options.selectedStates.length > 0) count += 1;
+  if (options.selectedTypes.length > 0 && options.selectedTypes.length < ALL_PLATE_TYPES.length) {
+    count += 1;
+  }
+  if (options.selectedCodeLengths.length > 0 && options.selectedCodeLengths.length < 3) {
+    count += 1;
+  }
+  if (options.specialFilterMode !== 'all') count += 1;
+  return count;
 }
 
 /**
@@ -133,11 +255,12 @@ export function getIndexLetter(text: string): string {
 }
 
 /**
- * Extract unique sorted index letters from a sorted list of plates.
+ * Extract unique sorted index letters from a list of plates.
  */
 export function getAvailableIndexLetters(
   plates: readonly LicensePlate[],
-  field: 'code' | 'city'
+  field: 'code' | 'city',
+  direction: SortDirection = 'asc'
 ): string[] {
   const seen = new Set<string>();
   const letters: string[] = [];
@@ -148,11 +271,12 @@ export function getAvailableIndexLetters(
       letters.push(letter);
     }
   }
-  return letters.sort((a, b) => {
+  const sorted = letters.sort((a, b) => {
     if (a === '0') return 1;
     if (b === '0') return -1;
     return a.localeCompare(b, 'sv');
   });
+  return direction === 'desc' ? sorted.reverse() : sorted;
 }
 
 export interface StateGroup {
@@ -181,18 +305,33 @@ export function groupPlatesByState(plates: readonly LicensePlate[]): StateGroup[
     })
     .map(([state, list]) => ({
       state,
-      displayLabel: state === 'Federal' ? 'Specialskyltar (Federala)' : state,
+      displayLabel: state === 'Federal' ? 'Specialregplåtar (Federala)' : state,
       plates: [...list].sort((a, b) => a.code.localeCompare(b.code, 'sv')),
     }));
 }
 
+export interface TypeGroup {
+  type: PlateType;
+  description: string;
+  plates: LicensePlate[];
+}
+
 /**
- * Add a plate code to the front of recent searches, deduplicated, capped at 6.
+ * Group plates by PlateType in canonical order.
  */
-export function pushRecentSearch(current: readonly string[], code: string): string[] {
-  const normalized = code.trim();
-  if (!normalized) return [...current];
-  return [normalized, ...current.filter((c) => c !== normalized)].slice(0, MAX_RECENT_SEARCHES);
+export function groupPlatesByType(plates: readonly LicensePlate[]): TypeGroup[] {
+  const map = new Map<PlateType, LicensePlate[]>();
+  for (const plate of plates) {
+    const list = map.get(plate.type) ?? [];
+    list.push(plate);
+    map.set(plate.type, list);
+  }
+
+  return ALL_PLATE_TYPES.filter((type) => (map.get(type)?.length ?? 0) > 0).map((type) => ({
+    type,
+    description: PLATE_TYPE_DESCRIPTIONS[type],
+    plates: [...(map.get(type) ?? [])].sort((a, b) => a.code.localeCompare(b.code, 'sv')),
+  }));
 }
 
 /**

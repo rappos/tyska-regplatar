@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-euroband: #003399;
@@ -47,6 +48,12 @@
     scroll-behavior: smooth;
   }
 
+  html.dark {
+    background-color: #0E1116;
+    color: #F3F4F6;
+    color-scheme: dark;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -70,9 +77,19 @@ input[type="checkbox"].swiss-checkbox {
   transition: background-color 100ms ease-out, border-color 100ms ease-out;
 }
 
+html.dark input[type="checkbox"].swiss-checkbox {
+  background-color: #161B22;
+  border-color: #6B7280;
+}
+
 input[type="checkbox"].swiss-checkbox:checked {
   background-color: #003399;
   border-color: #003399;
+}
+
+html.dark input[type="checkbox"].swiss-checkbox:checked {
+  background-color: #003399;
+  border-color: #6B9EFF;
 }
 
 input[type="checkbox"].swiss-checkbox:checked::before {
@@ -87,4 +104,8 @@ input[type="checkbox"].swiss-checkbox:checked::before {
 input[type="checkbox"].swiss-checkbox:focus-visible {
   outline: 2px solid #003399;
   outline-offset: 2px;
+}
+
+html.dark input[type="checkbox"].swiss-checkbox:focus-visible {
+  outline-color: #6B9EFF;
 }

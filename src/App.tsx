@@ -1,67 +1,95 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { PLATES } from './data/plates';
-import type { LicensePlate, TabId } from './types/plate';
+import type { BrowseFilterOptions, LicensePlate, TabId } from './types/plate';
 import {
-  DEFAULT_RECENT_CODES,
+  applyBrowseFiltersAndSort,
   filterPlatePool,
   getAvailableIndexLetters,
   getIndexLetter,
   groupPlatesByState,
-  pushRecentSearch,
+  groupPlatesByType,
   searchPlates,
-  sortPlatesBy,
 } from './utils/plateSearch';
 import { SearchBar } from './components/SearchBar';
 import { PlateRow } from './components/PlateRow';
 import { StatesView } from './components/StatesView';
+import { TypesView } from './components/TypesView';
+import { FilterSortPanel } from './components/FilterSortPanel';
 
-const STORAGE_KEY = 'de_plates_recent_v1';
+const THEME_STORAGE_KEY = 'de_plates_theme_v1';
 
 const TABS: { id: TabId; label: string }[] = [
   { id: 'search', label: 'Sök' },
-  { id: 'codes', label: 'Alla förkortningar (A–Ö)' },
-  { id: 'cities', label: 'Alla städer (A–Ö)' },
+  { id: 'codes', label: 'Alla förkortningar' },
+  { id: 'cities', label: 'Alla städer' },
   { id: 'states', label: 'Förbundsländer' },
+  { id: 'types', label: 'Typer' },
 ];
 
-function loadRecentCodes(): string[] {
+function createDefaultBrowseOptions(sortField: 'code' | 'city'): BrowseFilterOptions {
+  return {
+    textQuery: '',
+    stateFilterMode: 'include',
+    selectedStates: [],
+    selectedTypes: [],
+    selectedCodeLengths: [],
+    specialFilterMode: 'all',
+    sortField,
+    sortDirection: 'asc',
+  };
+}
+
+function loadInitialDarkMode(): boolean {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_RECENT_CODES;
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      const validSet = new Set(PLATES.map((p) => p.code));
-      const filtered = parsed.filter(
-        (c): c is string => typeof c === 'string' && validSet.has(c)
-      );
-      if (filtered.length > 0) return filtered.slice(0, 6);
-    }
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'dark') return true;
+    if (saved === 'light') return false;
   } catch {
-    // Ignore storage read errors in restricted environments
+    // Ignore storage read errors
   }
-  return DEFAULT_RECENT_CODES;
+  return false;
 }
 
 export default function App() {
+  const [isDark, setIsDark] = useState<boolean>(loadInitialDarkMode);
   const [activeTab, setActiveTab] = useState<TabId>('search');
   const [query, setQuery] = useState('');
   const [includeSpecialAndHistoric, setIncludeSpecialAndHistoric] = useState(true);
   const [expandedCode, setExpandedCode] = useState<string | null>('HL');
   const [showDropdown, setShowDropdown] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
-  const [recentCodes, setRecentCodes] = useState<string[]>(loadRecentCodes);
+
+  const [codesOptions, setCodesOptions] = useState<BrowseFilterOptions>(() =>
+    createDefaultBrowseOptions('code')
+  );
+  const [citiesOptions, setCitiesOptions] = useState<BrowseFilterOptions>(() =>
+    createDefaultBrowseOptions('city')
+  );
 
   useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(recentCodes));
+      window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
     } catch {
       // Ignore storage write errors
     }
-  }, [recentCodes]);
+  }, [isDark]);
 
-  const recordRecent = (code: string) => {
-    setRecentCodes((prev) => pushRecentSearch(prev, code));
-  };
+  const allStatesSummary = useMemo(
+    () =>
+      groupPlatesByState(PLATES).map((g) => ({
+        state: g.state,
+        label: g.displayLabel,
+        count: g.plates.length,
+      })),
+    []
+  );
 
   const filteredPool = useMemo(
     () => filterPlatePool(PLATES, includeSpecialAndHistoric),
@@ -78,14 +106,14 @@ export default function App() {
     [query, searchResults]
   );
 
-  const sortedByCode = useMemo(
-    () => sortPlatesBy(filteredPool, 'code'),
-    [filteredPool]
+  const browseCodesList = useMemo(
+    () => applyBrowseFiltersAndSort(PLATES, codesOptions),
+    [codesOptions]
   );
 
-  const sortedByCity = useMemo(
-    () => sortPlatesBy(filteredPool, 'city'),
-    [filteredPool]
+  const browseCitiesList = useMemo(
+    () => applyBrowseFiltersAndSort(PLATES, citiesOptions),
+    [citiesOptions]
   );
 
   const stateGroups = useMemo(
@@ -93,30 +121,48 @@ export default function App() {
     [filteredPool]
   );
 
+  const typeGroups = useMemo(
+    () => groupPlatesByType(filteredPool),
+    [filteredPool]
+  );
+
+  const isBrowseTab = activeTab === 'codes' || activeTab === 'cities';
+  const currentBrowseOptions = activeTab === 'codes' ? codesOptions : citiesOptions;
+  const setCurrentBrowseOptions = activeTab === 'codes' ? setCodesOptions : setCitiesOptions;
+
   const activeList = useMemo(() => {
-    if (activeTab === 'codes') return sortedByCode;
-    if (activeTab === 'cities') return sortedByCity;
+    if (activeTab === 'codes') return browseCodesList;
+    if (activeTab === 'cities') return browseCitiesList;
     return searchResults;
-  }, [activeTab, sortedByCode, sortedByCity, searchResults]);
+  }, [activeTab, browseCodesList, browseCitiesList, searchResults]);
+
+  const indexJumpField: 'code' | 'city' | null = useMemo(() => {
+    if (!isBrowseTab) return null;
+    if (currentBrowseOptions.sortField === 'code') return 'code';
+    if (currentBrowseOptions.sortField === 'city') return 'city';
+    return null;
+  }, [isBrowseTab, currentBrowseOptions.sortField]);
 
   const indexLetters = useMemo(() => {
-    if (activeTab === 'codes') return getAvailableIndexLetters(sortedByCode, 'code');
-    if (activeTab === 'cities') return getAvailableIndexLetters(sortedByCity, 'city');
-    return [];
-  }, [activeTab, sortedByCode, sortedByCity]);
+    if (!indexJumpField) return [];
+    return getAvailableIndexLetters(
+      activeList,
+      indexJumpField,
+      currentBrowseOptions.sortDirection
+    );
+  }, [activeList, indexJumpField, currentBrowseOptions.sortDirection]);
 
   const firstCodeForLetter = useMemo(() => {
     const map = new Map<string, string>();
-    if (activeTab !== 'codes' && activeTab !== 'cities') return map;
-    const field = activeTab === 'codes' ? 'code' : 'city';
+    if (!indexJumpField) return map;
     for (const plate of activeList) {
-      const letter = getIndexLetter(plate[field]);
+      const letter = getIndexLetter(plate[indexJumpField]);
       if (!map.has(letter)) {
         map.set(letter, plate.code);
       }
     }
     return map;
-  }, [activeTab, activeList]);
+  }, [activeList, indexJumpField]);
 
   const handleQueryChange = (value: string) => {
     setQuery(value);
@@ -134,34 +180,21 @@ export default function App() {
   };
 
   const handleSelectPlate = (plate: LicensePlate) => {
+    if (
+      !includeSpecialAndHistoric &&
+      (plate.isSpecial || plate.type === 'Historisk / Återinförd')
+    ) {
+      setIncludeSpecialAndHistoric(true);
+    }
     setActiveTab('search');
     setQuery(plate.code);
     setExpandedCode(plate.code);
     setShowDropdown(false);
     setActiveIndex(-1);
-    recordRecent(plate.code);
-  };
-
-  const handleSelectRecent = (code: string) => {
-    const target = PLATES.find((p) => p.code === code);
-    if (!target) return;
-    if (
-      !includeSpecialAndHistoric &&
-      (target.isSpecial || target.type === 'Historisk / Återinförd')
-    ) {
-      setIncludeSpecialAndHistoric(true);
-    }
-    handleSelectPlate(target);
   };
 
   const handleToggleRow = (plate: LicensePlate) => {
-    setExpandedCode((prev) => {
-      const next = prev === plate.code ? null : plate.code;
-      if (next) {
-        recordRecent(plate.code);
-      }
-      return next;
-    });
+    setExpandedCode((prev) => (prev === plate.code ? null : plate.code));
   };
 
   const handleJumpToLetter = (letter: string) => {
@@ -171,47 +204,81 @@ export default function App() {
     }
   };
 
-  const resultsSummary = useMemo(() => {
-    if (activeTab === 'states') {
-      return `${stateGroups.length} förbundsländer och kategorier · ${filteredPool.length} koder`;
-    }
+  const handleResetCurrentBrowse = () => {
     if (activeTab === 'codes') {
-      return `${sortedByCode.length} förkortningar (A–Ö)`;
+      setCodesOptions(createDefaultBrowseOptions('code'));
+    } else if (activeTab === 'cities') {
+      setCitiesOptions(createDefaultBrowseOptions('city'));
     }
-    if (activeTab === 'cities') {
-      return `${sortedByCity.length} städer och distrikt (A–Ö)`;
+  };
+
+  const compactSummary = useMemo(() => {
+    if (activeTab === 'states') {
+      return `${stateGroups.length} förbundsländer och kategorier · ${filteredPool.length} regplåtar`;
+    }
+    if (activeTab === 'types') {
+      return `${typeGroups.length} typer · ${filteredPool.length} regplåtar`;
     }
     if (query.trim()) {
       return `${searchResults.length} träffar för "${query.trim()}"`;
     }
-    return `Visar ${searchResults.length} koder`;
+    return `Visar ${searchResults.length} regplåtar`;
   }, [
     activeTab,
     stateGroups.length,
+    typeGroups.length,
     filteredPool.length,
-    sortedByCode.length,
-    sortedByCity.length,
     query,
     searchResults.length,
   ]);
 
   return (
-    <div className="min-h-screen w-full bg-[#F8F9FA] text-[#111111] px-4 py-4 sm:px-6 sm:py-8">
+    <div className="min-h-screen w-full bg-[#F8F9FA] dark:bg-[#0E1116] text-[#111111] dark:text-[#F3F4F6] px-4 py-4 sm:px-6 sm:py-8">
       <div className="mx-auto w-full max-w-[720px] flex flex-col gap-5 sm:gap-6">
         {/* 1. Top Bar */}
-        <header className="flex items-baseline justify-between gap-4 border-b border-[#D1D5DB] pb-3 sm:pb-4">
-          <h1 className="font-headline text-[22px] leading-[28px] tracking-[-0.25px] sm:text-[28px] sm:leading-[34px] sm:tracking-[-0.4px] font-bold text-[#111111]">
-            Tyska registreringsskyltar
+        <header className="flex items-center justify-between gap-4 border-b border-[#D1D5DB] dark:border-[#2D3542] pb-3 sm:pb-4">
+          <h1 className="font-headline text-[22px] leading-[28px] tracking-[-0.25px] sm:text-[28px] sm:leading-[34px] sm:tracking-[-0.4px] font-bold text-[#111111] dark:text-[#F3F4F6]">
+            Tyska regplåtar
           </h1>
-          <span
-            data-testid="total-codes-badge"
-            className="font-label text-[12px] sm:text-[13px] leading-4 tracking-[0.2px] font-semibold text-[#6B7280] tabular-nums shrink-0 whitespace-nowrap"
+
+          {/* Day / Night Swiss Segmented Toggle (Sun & Moon) */}
+          <div
+            role="group"
+            aria-label="Färgtema"
+            className="inline-flex items-stretch border border-[#D1D5DB] dark:border-[#2D3542] bg-white dark:bg-[#161B22] divide-x divide-[#D1D5DB] dark:divide-[#2D3542] shrink-0 rounded-none"
           >
-            {PLATES.length} koder
-          </span>
+            <button
+              type="button"
+              onClick={() => setIsDark(false)}
+              aria-label="Dagläge"
+              aria-pressed={!isDark}
+              title="Dagläge"
+              className={`inline-flex items-center justify-center w-10 h-10 rounded-none cursor-pointer focus-visible:outline-2 focus-visible:outline-[#003399] dark:focus-visible:outline-[#6B9EFF] focus-visible:outline-offset-[-2px] ${
+                !isDark
+                  ? 'bg-[#003399] text-white'
+                  : 'bg-white dark:bg-[#161B22] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#111111] dark:hover:text-[#F3F4F6] hover:bg-[#F8F9FA] dark:hover:bg-[#1C222B]'
+              }`}
+            >
+              <Sun className="w-[17px] h-[17px]" strokeWidth={2} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsDark(true)}
+              aria-label="Nattläge"
+              aria-pressed={isDark}
+              title="Nattläge"
+              className={`inline-flex items-center justify-center w-10 h-10 rounded-none cursor-pointer focus-visible:outline-2 focus-visible:outline-[#003399] dark:focus-visible:outline-[#6B9EFF] focus-visible:outline-offset-[-2px] ${
+                isDark
+                  ? 'bg-[#003399] text-white'
+                  : 'bg-white dark:bg-[#161B22] text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#111111] dark:hover:text-[#F3F4F6] hover:bg-[#F8F9FA] dark:hover:bg-[#1C222B]'
+              }`}
+            >
+              <Moon className="w-[17px] h-[17px]" strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
         </header>
 
-        {/* 2. Search Bar, Autocomplete & Recent Searches */}
+        {/* 2. Search Bar & Autocomplete */}
         <SearchBar
           query={query}
           onQueryChange={handleQueryChange}
@@ -222,14 +289,12 @@ export default function App() {
           onActiveIndexChange={setActiveIndex}
           onSelectSuggestion={handleSelectPlate}
           onCloseDropdown={() => setShowDropdown(false)}
-          recentCodes={recentCodes}
-          onSelectRecent={handleSelectRecent}
         />
 
-        {/* 3. Navigation Tabs, Filter Bar & A–Ö Quick-Jump Index */}
+        {/* 3. Navigation Tabs, Filter/Sort Controls & Quick-Jump Index */}
         <section aria-label="Navigering och filter" className="flex flex-col gap-3">
-          {/* Segmented Navigation Tabs: 2x2 crisp grid on mobile (all 4 visible, >=48px), 4-column bar on desktop */}
-          <div className="w-full border border-[#D1D5DB] bg-white">
+          {/* 5 Segmented Navigation Tabs: symmetrical full-width Sök + 2x2 on mobile, single 5-tab row on desktop */}
+          <div className="w-full border border-[#D1D5DB] dark:border-[#2D3542] bg-white dark:bg-[#161B22]">
             <div
               role="tablist"
               aria-label="Vyer"
@@ -237,13 +302,22 @@ export default function App() {
             >
               {TABS.map((tab, idx) => {
                 const isSelected = activeTab === tab.id;
-                const mobileBorders = [
-                  idx % 2 === 0 ? 'border-r border-[#D1D5DB]' : '',
-                  idx < 2 ? 'border-b sm:border-b-0 border-[#D1D5DB]' : '',
-                  idx < TABS.length - 1 ? 'sm:border-r sm:border-[#D1D5DB]' : '',
+                const mobileSpan = idx === 0 ? 'col-span-2 sm:col-span-1' : '';
+                const borders = [
+                  idx === 0 ? 'border-b sm:border-b-0 border-[#D1D5DB] dark:border-[#2D3542]' : '',
+                  idx === 1 || idx === 3
+                    ? 'border-r border-[#D1D5DB] dark:border-[#2D3542]'
+                    : '',
+                  idx === 1 || idx === 2
+                    ? 'border-b sm:border-b-0 border-[#D1D5DB] dark:border-[#2D3542]'
+                    : '',
+                  idx < TABS.length - 1
+                    ? 'sm:border-r sm:border-[#D1D5DB] sm:dark:border-[#2D3542]'
+                    : '',
                 ]
                   .filter(Boolean)
                   .join(' ');
+
                 return (
                   <button
                     key={tab.id}
@@ -256,10 +330,10 @@ export default function App() {
                       setActiveTab(tab.id);
                       setShowDropdown(false);
                     }}
-                    className={`min-h-[48px] px-2.5 sm:px-3 py-3 sm:flex-1 whitespace-nowrap shrink-0 rounded-none font-label text-[12px] sm:text-[13px] leading-4 tracking-[0.1px] sm:tracking-[0.2px] font-semibold text-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#003399] focus-visible:outline-offset-[-2px] ${mobileBorders} ${
+                    className={`min-h-[48px] px-3 py-3 sm:flex-auto whitespace-nowrap shrink-0 rounded-none font-label text-[13px] leading-4 tracking-[0.15px] font-semibold text-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#003399] dark:focus-visible:outline-[#6B9EFF] focus-visible:outline-offset-[-2px] ${mobileSpan} ${borders} ${
                       isSelected
                         ? 'bg-[#003399] text-white'
-                        : 'bg-white text-[#111111] hover:bg-[#F8F9FA]'
+                        : 'bg-white dark:bg-[#161B22] text-[#111111] dark:text-[#F3F4F6] hover:bg-[#F8F9FA] dark:hover:bg-[#1C222B]'
                     }`}
                   >
                     {tab.label}
@@ -269,33 +343,45 @@ export default function App() {
             </div>
           </div>
 
-          {/* Filter Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border border-[#D1D5DB] bg-white px-4 py-2.5">
-            <span
-              data-testid="results-summary"
-              className="font-body text-[13px] leading-[18px] text-[#6B7280] tabular-nums"
-            >
-              {resultsSummary}
-            </span>
-            <label className="inline-flex items-center gap-2 cursor-pointer select-none min-h-[28px]">
-              <input
-                id="special-filter-toggle"
-                type="checkbox"
-                checked={includeSpecialAndHistoric}
-                onChange={(e) => setIncludeSpecialAndHistoric(e.target.checked)}
-                className="swiss-checkbox"
-              />
-              <span className="font-label text-[12px] leading-4 tracking-[0.2px] font-semibold text-[#111111]">
-                Visa specialskyltar och historiska koder
+          {/* Rich Multi-Field Filter & Sort Panel on "Alla förkortningar" & "Alla städer" */}
+          {isBrowseTab ? (
+            <FilterSortPanel
+              options={currentBrowseOptions}
+              availableStates={allStatesSummary}
+              resultCount={activeList.length}
+              totalCount={PLATES.length}
+              onChange={setCurrentBrowseOptions}
+              onReset={handleResetCurrentBrowse}
+            />
+          ) : (
+            /* Compact Filter Bar on Sök, Förbundsländer & Typer */
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border border-[#D1D5DB] dark:border-[#2D3542] bg-white dark:bg-[#161B22] px-4 py-2.5">
+              <span
+                data-testid="results-summary"
+                className="font-body text-[13px] leading-[18px] text-[#6B7280] dark:text-[#9CA3AF] tabular-nums"
+              >
+                {compactSummary}
               </span>
-            </label>
-          </div>
+              <label className="inline-flex items-center gap-2 cursor-pointer select-none min-h-[28px]">
+                <input
+                  id="special-filter-toggle"
+                  type="checkbox"
+                  checked={includeSpecialAndHistoric}
+                  onChange={(e) => setIncludeSpecialAndHistoric(e.target.checked)}
+                  className="swiss-checkbox"
+                />
+                <span className="font-label text-[12px] leading-4 tracking-[0.2px] font-semibold text-[#111111] dark:text-[#F3F4F6]">
+                  Visa specialregplåtar och historiska koder
+                </span>
+              </label>
+            </div>
+          )}
 
-          {/* Sticky A–Ö Quick-Jump Index Bar (visible on Alla förkortningar & Alla städer) */}
-          {(activeTab === 'codes' || activeTab === 'cities') && indexLetters.length > 0 && (
+          {/* Sticky Quick-Jump Index Bar when browsing sorted by code or city */}
+          {indexJumpField && indexLetters.length > 0 && (
             <nav
               aria-label="Hoppa till bokstav"
-              className="sticky top-0 z-20 bg-white border border-[#D1D5DB] p-1.5 flex flex-wrap gap-1 rounded-none"
+              className="sticky top-0 z-20 bg-white dark:bg-[#161B22] border border-[#D1D5DB] dark:border-[#2D3542] p-1.5 flex flex-wrap gap-1 rounded-none"
             >
               {indexLetters.map((letter) => (
                 <button
@@ -303,7 +389,7 @@ export default function App() {
                   type="button"
                   onClick={() => handleJumpToLetter(letter)}
                   aria-label={`Hoppa till bokstaven ${letter}`}
-                  className="min-w-[28px] min-h-[28px] px-1.5 py-1 font-label text-[11px] leading-[14px] font-semibold text-[#111111] bg-white border border-[#D1D5DB] rounded-none hover:bg-[#003399] hover:text-white hover:border-[#003399] transition-colors duration-100 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-[#003399]"
+                  className="min-w-[28px] min-h-[28px] px-1.5 py-1 font-label text-[11px] leading-[14px] font-semibold text-[#111111] dark:text-[#F3F4F6] bg-white dark:bg-[#0E1116] border border-[#D1D5DB] dark:border-[#2D3542] rounded-none hover:bg-[#003399] hover:text-white hover:border-[#003399] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#003399] dark:focus-visible:outline-[#6B9EFF]"
                 >
                   {letter}
                 </button>
@@ -326,39 +412,60 @@ export default function App() {
               onTogglePlate={handleToggleRow}
               onJumpToPlate={handleSelectPlate}
             />
+          ) : activeTab === 'types' ? (
+            <TypesView
+              groups={typeGroups}
+              expandedCode={expandedCode}
+              onTogglePlate={handleToggleRow}
+              onJumpToPlate={handleSelectPlate}
+            />
           ) : activeList.length === 0 ? (
-            <div className="border border-[#D1D5DB] bg-white p-8 text-center flex flex-col items-center gap-3">
-              <p className="font-body text-[14px] leading-5 text-[#6B7280]">
-                Inga träffar för &ldquo;{query.trim()}&rdquo;. Kontrollera förkortningen eller prova ett annat sökord.
+            <div className="border border-[#D1D5DB] dark:border-[#2D3542] bg-white dark:bg-[#161B22] p-8 text-center flex flex-col items-center gap-3">
+              <p className="font-body text-[14px] leading-5 text-[#6B7280] dark:text-[#9CA3AF]">
+                {isBrowseTab
+                  ? 'Inga regplåtar matchar dina valda filter.'
+                  : `Inga träffar för "${query.trim()}". Kontrollera förkortningen eller prova ett annat sökord.`}
               </p>
-              {!includeSpecialAndHistoric && (
+              {isBrowseTab ? (
                 <button
                   type="button"
-                  onClick={() => setIncludeSpecialAndHistoric(true)}
-                  className="min-h-[40px] px-4 py-2 border border-[#003399] bg-white text-[#003399] font-label text-[13px] font-semibold hover:bg-[#EFF0FF] rounded-none cursor-pointer"
+                  onClick={handleResetCurrentBrowse}
+                  className="min-h-[40px] px-4 py-2 border border-[#003399] dark:border-[#6B9EFF] bg-[#003399] text-white font-label text-[13px] font-semibold hover:bg-[#002266] rounded-none cursor-pointer"
                 >
-                  Visa även specialskyltar och historiska koder
+                  Återställ alla filter
                 </button>
+              ) : (
+                <>
+                  {!includeSpecialAndHistoric && (
+                    <button
+                      type="button"
+                      onClick={() => setIncludeSpecialAndHistoric(true)}
+                      className="min-h-[40px] px-4 py-2 border border-[#003399] dark:border-[#6B9EFF] bg-white dark:bg-[#0E1116] text-[#003399] dark:text-[#6B9EFF] font-label text-[13px] font-semibold hover:bg-[#EFF0FF] dark:hover:bg-[#1A2948] rounded-none cursor-pointer"
+                    >
+                      Visa även specialregplåtar och historiska koder
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleClearSearch}
+                    className="min-h-[40px] px-4 py-2 border border-[#D1D5DB] dark:border-[#2D3542] bg-[#F8F9FA] dark:bg-[#0E1116] text-[#111111] dark:text-[#F3F4F6] font-label text-[13px] font-semibold hover:border-[#111111] dark:hover:border-[#9CA3AF] rounded-none cursor-pointer"
+                  >
+                    Rensa sökning
+                  </button>
+                </>
               )}
-              <button
-                type="button"
-                onClick={handleClearSearch}
-                className="min-h-[40px] px-4 py-2 border border-[#D1D5DB] bg-[#F8F9FA] text-[#111111] font-label text-[13px] font-semibold hover:border-[#111111] rounded-none cursor-pointer"
-              >
-                Rensa sökning
-              </button>
             </div>
           ) : (
             <ul
               data-testid="results-list"
-              className="border border-[#D1D5DB] divide-y divide-[#D1D5DB] bg-white"
+              className="border border-[#D1D5DB] dark:border-[#2D3542] divide-y divide-[#D1D5DB] dark:divide-[#2D3542] bg-white dark:bg-[#161B22]"
             >
               {activeList.map((plate, idx) => {
-                const field = activeTab === 'cities' ? 'city' : 'code';
-                const letter = getIndexLetter(plate[field]);
-                const isFirstForLetter =
-                  (activeTab === 'codes' || activeTab === 'cities') &&
-                  firstCodeForLetter.get(letter) === plate.code;
+                const anchorLetter =
+                  indexJumpField &&
+                  firstCodeForLetter.get(getIndexLetter(plate[indexJumpField])) === plate.code
+                    ? getIndexLetter(plate[indexJumpField])
+                    : undefined;
 
                 return (
                   <PlateRow
@@ -370,7 +477,7 @@ export default function App() {
                       !showDropdown &&
                       activeIndex === idx
                     }
-                    anchorLetter={isFirstForLetter ? letter : undefined}
+                    anchorLetter={anchorLetter}
                     onToggle={handleToggleRow}
                   />
                 );

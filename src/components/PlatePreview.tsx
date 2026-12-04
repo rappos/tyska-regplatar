@@ -7,12 +7,12 @@ interface MiniPlateBadgeProps {
 
 /**
  * Miniature German license plate badge for result rows.
- * Strict 0px border-radius, 2px solid #111111 border, #003399 Euroband left strip.
+ * Strict 0px border-radius, authentic white plate surface in both day and night mode.
  */
 export function MiniPlateBadge({ code }: MiniPlateBadgeProps) {
   return (
     <span
-      className="inline-flex items-stretch border-2 border-[#111111] bg-white shrink-0 h-8 rounded-none select-none"
+      className="inline-flex items-stretch border-2 border-[#111111] dark:border-[#9CA3AF] bg-white shrink-0 h-8 rounded-none select-none"
       aria-hidden="true"
     >
       <span className="w-[7px] bg-[#003399] shrink-0" />
@@ -61,7 +61,6 @@ function RegistrationSealSvg({ isSpecial }: { isSpecial: boolean }) {
       className="w-[18px] h-[34px] sm:w-[22px] sm:h-[42px] shrink-0"
       aria-hidden="true"
     >
-      {/* Upper HU / TÜV inspection sticker placeholder */}
       <circle
         cx="12"
         cy="10"
@@ -71,7 +70,6 @@ function RegistrationSealSvg({ isSpecial }: { isSpecial: boolean }) {
         strokeWidth="1.2"
       />
       <circle cx="12" cy="10" r="2.2" fill="#6B7280" />
-      {/* Lower Zulassungsplakette (registration seal) */}
       <circle
         cx="12"
         cy="31"
@@ -102,11 +100,10 @@ export function RealisticPlateGraphic({ plate }: RealisticPlateGraphicProps) {
 
   return (
     <div
-      className="inline-flex items-stretch border-2 border-[#111111] bg-white h-[56px] sm:h-[66px] rounded-none select-none max-w-full overflow-hidden"
+      className="inline-flex items-stretch border-2 border-[#111111] dark:border-[#9CA3AF] bg-white h-[56px] sm:h-[66px] rounded-none select-none max-w-full overflow-hidden"
       role="img"
-      aria-label={`Tysk registreringsskylt med kod ${plate.code} ${suffix}`}
+      aria-label={`Tysk regplåt med kod ${plate.code} ${suffix}`}
     >
-      {/* Left Euroband: #003399 with EU stars and white "D" */}
       <div className="w-[28px] sm:w-[32px] bg-[#003399] text-white flex flex-col items-center justify-between py-1.5 shrink-0">
         <EuStarsSvg />
         <span className="font-label text-[12px] sm:text-[13px] font-bold leading-none tracking-[0.2px]">
@@ -114,7 +111,6 @@ export function RealisticPlateGraphic({ plate }: RealisticPlateGraphicProps) {
         </span>
       </div>
 
-      {/* Main white stamped plate face */}
       <div className="px-3 sm:px-4 flex items-center gap-2 sm:gap-3 min-w-0">
         <span className="font-plate text-[24px] sm:text-[32px] leading-none tracking-[1.5px] sm:tracking-[2px] font-bold text-[#111111] uppercase">
           {plate.code}
