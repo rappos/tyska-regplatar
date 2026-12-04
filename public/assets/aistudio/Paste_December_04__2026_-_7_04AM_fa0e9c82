@@ -1,0 +1,957 @@
+<!-- Tyska registreringsskyltar (Desktop) -->
+<!DOCTYPE html><html lang="sv"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tyska registreringsskyltar — Uppslagsverk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'euroband': '#003399',
+        'plate-ink': '#111111',
+        'plate-bg': '#FFFFFF',
+        'light-primary': '#003399',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF0FF',
+        'light-on-primary-container': '#00164E',
+        'light-secondary': '#525D85',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-surface-container-low': '#F8F9FA',
+        'light-surface-container': '#F3F4F5',
+        'light-surface-container-high': '#E7E8E9',
+        'light-on-surface-variant': '#6B7280',
+        'light-outline': '#111111',
+        'light-outline-variant': '#D1D5DB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'full': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'plate': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'plate-sm': ['14px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'plate-lg': ['32px', { lineHeight: '36px', letterSpacing: '2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] w-full py-section px-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="mx-auto w-full max-w-[720px] flex flex-col gap-gutter-xl">
+
+      <!-- 1. Top Bar -->
+      <header class="flex items-center justify-between gap-gutter-lg border-b border-light-outline-variant pb-gutter-lg">
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Tyska registreringsskyltar</h1>
+        <span class="font-label text-label-md text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-md">700+ koder</span>
+      </header>
+
+      <!-- 2. Search & Autocomplete Section -->
+      <section aria-label="Sök registreringsskylt" class="flex flex-col gap-gutter-md">
+        <div class="relative w-full">
+          <label for="plate-search" class="sr-only">Sök förkortning eller stad</label>
+          <div class="relative flex items-center w-full bg-light-surface border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary rounded-none">
+            <span aria-hidden="true" class="pl-gutter-lg text-light-on-surface-variant flex items-center">
+              <span class="material-symbols-outlined text-headline-sm">search</span>
+            </span>
+            <input id="plate-search" type="text" autofocus autocomplete="off" spellcheck="false" placeholder="Sök förkortning (t.ex. HL, M) eller stad (t.ex. Lübeck)..." class="w-full bg-transparent border-0 rounded-none px-gutter-md py-gutter-lg font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none" aria-autocomplete="list" aria-controls="autocomplete-list" aria-expanded="false">
+            <button id="clear-search-btn" type="button" aria-label="Rensa sökning" class="hidden items-center justify-center w-11 h-11 mr-gutter-xs text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container rounded-none transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Autocomplete Dropdown -->
+          <ul id="autocomplete-list" role="listbox" aria-label="Sökförslag" class="hidden absolute left-0 right-0 top-full z-20 bg-light-surface border-x border-b border-light-outline-variant divide-y divide-light-outline-variant rounded-none"></ul>
+        </div>
+
+        <!-- Recent Searches -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant mr-gutter-xs" data-design-text-token="label-sm">Senaste sökningar:</span>
+          <div id="recent-searches" class="flex flex-wrap items-center gap-gutter-sm"></div>
+        </div>
+      </section>
+
+      <!-- 3. Navigation Tabs & Filtering -->
+      <section aria-label="Navigering och filter" class="flex flex-col gap-gutter-md">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Vyer" class="grid grid-cols-4 border border-light-outline-variant bg-light-surface">
+            <button role="tab" id="tab-search" data-tab="search" aria-selected="true" aria-controls="panel-main" tabindex="0" class="px-gutter-md py-gutter-md bg-light-primary text-light-on-primary border-r border-light-outline-variant rounded-none font-label text-label-md text-center transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Sök</span>
+            </button>
+            <button role="tab" id="tab-codes" data-tab="codes" aria-selected="false" aria-controls="panel-main" tabindex="-1" class="px-gutter-md py-gutter-md bg-light-surface text-light-on-surface border-r border-light-outline-variant rounded-none font-label text-label-md text-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-md">Alla förkortningar (A–Ö)</span>
+            </button>
+            <button role="tab" id="tab-cities" data-tab="cities" aria-selected="false" aria-controls="panel-main" tabindex="-1" class="px-gutter-md py-gutter-md bg-light-surface text-light-on-surface border-r border-light-outline-variant rounded-none font-label text-label-md text-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-md">Alla städer (A–Ö)</span>
+            </button>
+            <button role="tab" id="tab-states" data-tab="states" aria-selected="false" aria-controls="panel-main" tabindex="-1" class="px-gutter-md py-gutter-md bg-light-surface text-light-on-surface rounded-none font-label text-label-md text-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-md">Förbundsländer</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="flex items-center justify-between gap-gutter-lg border border-light-outline-variant bg-light-surface px-gutter-lg py-gutter-sm">
+          <span id="results-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Visar populära och matchande koder</span>
+          <label class="inline-flex items-center gap-gutter-sm cursor-pointer select-none">
+            <input id="special-filter-toggle" type="checkbox" checked class="w-4 h-4 rounded-none border-light-outline-variant text-light-primary focus:ring-light-primary focus:ring-offset-0">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Inkludera special- &amp; historiska koder</span>
+          </label>
+        </div>
+
+        <!-- A-Z Quick-Jump Index Bar (visible on A-Ö tabs) -->
+        <nav id="az-index-bar" aria-label="Hoppa till bokstav" class="hidden sticky top-0 z-10 bg-light-surface border border-light-outline-variant p-gutter-xs flex-wrap gap-gutter-xs"></nav>
+      </section>
+
+      <!-- 4. Rich Result Rows & Interactive Plate Preview -->
+      <main id="panel-main" role="tabpanel" aria-labelledby="tab-search" class="flex flex-col gap-gutter-md">
+        <ul id="results-list" data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="border border-light-outline-variant divide-y divide-light-outline-variant bg-light-surface"></ul>
+      </main>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PLATES = [
+        { code: "B", city: "Berlin", origin: "Berlin", type: "Stadtkreis", state: "Berlin", special: false },
+        { code: "M", city: "München", origin: "Landeshauptstadt & Landkreis München", type: "Stadtkreis / Landkreis", state: "Bayern", special: false },
+        { code: "HH", city: "Hamburg", origin: "Hansestadt Hamburg", type: "Stadtkreis", state: "Hamburg", special: false },
+        { code: "HL", city: "Lübeck", origin: "Hansestadt Lübeck", type: "Stadtkreis", state: "Schleswig-Holstein", special: false },
+        { code: "K", city: "Köln", origin: "Stadt Köln", type: "Stadtkreis", state: "Nordrhein-Westfalen", special: false },
+        { code: "F", city: "Frankfurt am Main", origin: "Stadt Frankfurt am Main", type: "Stadtkreis", state: "Hessen", special: false },
+        { code: "S", city: "Stuttgart", origin: "Landeshauptstadt Stuttgart", type: "Stadtkreis", state: "Baden-Württemberg", special: false },
+        { code: "D", city: "Düsseldorf", origin: "Landeshauptstadt Düsseldorf", type: "Stadtkreis", state: "Nordrhein-Westfalen", special: false },
+        { code: "HB", city: "Bremen / Bremerhaven", origin: "Hansestadt Bremen", type: "Stadtkreis", state: "Bremen", special: false },
+        { code: "DD", city: "Dresden", origin: "Landeshauptstadt Dresden", type: "Stadtkreis", state: "Sachsen", special: false },
+        { code: "L", city: "Leipzig", origin: "Stadt & Landkreis Leipzig", type: "Stadtkreis / Landkreis", state: "Sachsen", special: false },
+        { code: "H", city: "Hannover", origin: "Region Hannover", type: "Stadtkreis / Landkreis", state: "Niedersachsen", special: false },
+        { code: "N", city: "Nürnberg", origin: "Stadt Nürnberg", type: "Stadtkreis", state: "Bayern", special: false },
+        { code: "DO", city: "Dortmund", origin: "Stadt Dortmund", type: "Stadtkreis", state: "Nordrhein-Westfalen", special: false },
+        { code: "E", city: "Essen", origin: "Stadt Essen", type: "Stadtkreis", state: "Nordrhein-Westfalen", special: false },
+        { code: "DU", city: "Duisburg", origin: "Stadt Duisburg", type: "Stadtkreis", state: "Nordrhein-Westfalen", special: false },
+        { code: "KI", city: "Kiel", origin: "Landeshauptstadt Kiel", type: "Stadtkreis", state: "Schleswig-Holstein", special: false },
+        { code: "FL", city: "Flensburg", origin: "Stadt Flensburg", type: "Stadtkreis", state: "Schleswig-Holstein", special: false },
+        { code: "HRO", city: "Rostock", origin: "Hansestadt Rostock", type: "Stadtkreis", state: "Mecklenburg-Vorpommern", special: false },
+        { code: "SN", city: "Schwerin", origin: "Landeshauptstadt Schwerin", type: "Stadtkreis", state: "Mecklenburg-Vorpommern", special: false },
+        { code: "P", city: "Potsdam", origin: "Landeshauptstadt Potsdam", type: "Stadtkreis", state: "Brandenburg", special: false },
+        { code: "MD", city: "Magdeburg", origin: "Landeshauptstadt Magdeburg", type: "Stadtkreis", state: "Sachsen-Anhalt", special: false },
+        { code: "EF", city: "Erfurt", origin: "Landeshauptstadt Erfurt", type: "Stadtkreis", state: "Thüringen", special: false },
+        { code: "MZ", city: "Mainz", origin: "Landeshauptstadt Mainz", type: "Stadtkreis", state: "Rheinland-Pfalz", special: false },
+        { code: "WI", city: "Wiesbaden", origin: "Landeshauptstadt Wiesbaden", type: "Stadtkreis", state: "Hessen", special: false },
+        { code: "SB", city: "Saarbrücken", origin: "Regionalverband Saarbrücken", type: "Landkreis", state: "Saarland", special: false },
+        { code: "A", city: "Augsburg", origin: "Stadt & Landkreis Augsburg", type: "Stadtkreis / Landkreis", state: "Bayern", special: false },
+        { code: "AC", city: "Aachen", origin: "Städteregion Aachen", type: "Landkreis", state: "Nordrhein-Westfalen", special: false },
+        { code: "BA", city: "Bamberg", origin: "Stadt & Landkreis Bamberg", type: "Stadtkreis / Landkreis", state: "Bayern", special: false },
+        { code: "BN", city: "Bonn", origin: "Bundesstadt Bonn", type: "Stadtkreis", state: "Nordrhein-Westfalen", special: false },
+        { code: "BS", city: "Braunschweig", origin: "Stadt Braunschweig", type: "Stadtkreis", state: "Niedersachsen", special: false },
+        { code: "C", city: "Chemnitz", origin: "Stadt Chemnitz", type: "Stadtkreis", state: "Sachsen", special: false },
+        { code: "CB", city: "Cottbus", origin: "Stadt Cottbus", type: "Stadtkreis", state: "Brandenburg", special: false },
+        { code: "DA", city: "Darmstadt", origin: "Wissenschaftsstadt Darmstadt", type: "Stadtkreis", state: "Hessen", special: false },
+        { code: "FR", city: "Freiburg im Breisgau", origin: "Stadt Freiburg im Breisgau", type: "Stadtkreis", state: "Baden-Württemberg", special: false },
+        { code: "GÖ", city: "Göttingen", origin: "Landkreis Göttingen", type: "Landkreis", state: "Niedersachsen", special: false },
+        { code: "HAL", city: "Halle (Saale)", origin: "Stadt Halle (Saale)", type: "Stadtkreis", state: "Sachsen-Anhalt", special: false },
+        { code: "HD", city: "Heidelberg", origin: "Stadt Heidelberg", type: "Stadtkreis", state: "Baden-Württemberg", special: false },
+        { code: "IN", city: "Ingolstadt", origin: "Stadt Ingolstadt", type: "Stadtkreis", state: "Bayern", special: false },
+        { code: "J", city: "Jena", origin: "Stadt Jena", type: "Stadtkreis", state: "Thüringen", special: false },
+        { code: "KA", city: "Karlsruhe", origin: "Stadt & Landkreis Karlsruhe", type: "Stadtkreis / Landkreis", state: "Baden-Württemberg", special: false },
+        { code: "KL", city: "Kaiserslautern", origin: "Stadt & Landkreis Kaiserslautern", type: "Stadtkreis / Landkreis", state: "Rheinland-Pfalz", special: false },
+        { code: "KO", city: "Koblenz", origin: "Stadt Koblenz", type: "Stadtkreis", state: "Rheinland-Pfalz", special: false },
+        { code: "KS", city: "Kassel", origin: "Stadt & Landkreis Kassel", type: "Stadtkreis / Landkreis", state: "Hessen", special: false },
+        { code: "LG", city: "Lüneburg", origin: "Hansestadt & Landkreis Lüneburg", type: "Landkreis", state: "Niedersachsen", special: false },
+        { code: "LU", city: "Ludwigshafen am Rhein", origin: "Stadt Ludwigshafen", type: "Stadtkreis", state: "Rheinland-Pfalz", special: false },
+        { code: "MA", city: "Mannheim", origin: "Stadt Mannheim", type: "Stadtkreis", state: "Baden-Württemberg", special: false },
+        { code: "MS", city: "Münster", origin: "Stadt Münster", type: "Stadtkreis", state: "Nordrhein-Westfalen", special: false },
+        { code: "OL", city: "Oldenburg", origin: "Stadt & Landkreis Oldenburg", type: "Stadtkreis / Landkreis", state: "Niedersachsen", special: false },
+        { code: "OS", city: "Osnabrück", origin: "Stadt & Landkreis Osnabrück", type: "Stadtkreis / Landkreis", state: "Niedersachsen", special: false },
+        { code: "PB", city: "Paderborn", origin: "Kreis Paderborn", type: "Landkreis", state: "Nordrhein-Westfalen", special: false },
+        { code: "PF", city: "Pforzheim", origin: "Stadt Pforzheim", type: "Stadtkreis", state: "Baden-Württemberg", special: false },
+        { code: "R", city: "Regensburg", origin: "Stadt & Landkreis Regensburg", type: "Stadtkreis / Landkreis", state: "Bayern", special: false },
+        { code: "TR", city: "Trier", origin: "Stadt Trier", type: "Stadtkreis", state: "Rheinland-Pfalz", special: false },
+        { code: "TÜ", city: "Tübingen", origin: "Landkreis Tübingen", type: "Landkreis", state: "Baden-Württemberg", special: false },
+        { code: "UL", city: "Ulm", origin: "Universitätsstadt Ulm", type: "Stadtkreis", state: "Baden-Württemberg", special: false },
+        { code: "W", city: "Wuppertal", origin: "Stadt Wuppertal", type: "Stadtkreis", state: "Nordrhein-Westfalen", special: false },
+        { code: "WOB", city: "Wolfsburg", origin: "Stadt Wolfsburg", type: "Stadtkreis", state: "Niedersachsen", special: false },
+        { code: "WÜ", city: "Würzburg", origin: "Stadt & Landkreis Würzburg", type: "Stadtkreis / Landkreis", state: "Bayern", special: false },
+        { code: "Z", city: "Zwickau", origin: "Landkreis Zwickau", type: "Landkreis", state: "Sachsen", special: false },
+        { code: "Y", city: "Bundeswehr", origin: "Tysklands väpnade styrkor", type: "Specialkod (Militär)", state: "Federal", special: true },
+        { code: "BD", city: "Förbundsmyndigheter", origin: "Bundesdienst (Förbundsdagen, regering)", type: "Specialkod (Statlig)", state: "Federal", special: true },
+        { code: "BP", city: "Bundespolizei", origin: "Tysklands federala polis", type: "Specialkod (Polis)", state: "Federal", special: true },
+        { code: "THW", city: "Technisches Hilfswerk", origin: "Federal civilförsvarsmyndighet", type: "Specialkod (Räddning)", state: "Federal", special: true },
+        { code: "BER", city: "Bernau bei Berlin", origin: "Tidigare krets Bernau (återinförd 2013)", type: "Återinförd kod", state: "Brandenburg", special: true },
+        { code: "ALZ", city: "Alzenau", origin: "Tidigare krets Alzenau (återinförd 2013)", type: "Återinförd kod", state: "Bayern", special: true },
+        { code: "ANA", city: "Annaberg-Buchholz", origin: "Tidigare krets Annaberg (återinförd 2012)", type: "Återinförd kod", state: "Sachsen", special: true }
+      ];
+
+      let activeTab = "search";
+      let searchQuery = "";
+      let includeSpecial = true;
+      let expandedCode = "HL";
+      let activeIndex = -1;
+      let recentSearches = ["HL", "M", "B", "HH"];
+
+      try {
+        const saved = localStorage.getItem("de_plates_recent");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length) recentSearches = parsed;
+        }
+      } catch (e) {}
+
+      const searchInput = document.getElementById("plate-search");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const autocompleteList = document.getElementById("autocomplete-list");
+      const recentContainer = document.getElementById("recent-searches");
+      const resultsList = document.getElementById("results-list");
+      const resultsCount = document.getElementById("results-count");
+      const specialToggle = document.getElementById("special-filter-toggle");
+      const azBar = document.getElementById("az-index-bar");
+      const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+
+      function getFilteredPool() {
+        return includeSpecial ? PLATES : PLATES.filter(p => !p.special);
+      }
+
+      function scoreMatch(item, q) {
+        const upperQ = q.trim().toUpperCase();
+        const lowerQ = q.trim().toLowerCase();
+        if (!lowerQ) return 100;
+        const code = item.code.toUpperCase();
+        const city = item.city.toLowerCase();
+        const origin = item.origin.toLowerCase();
+        const state = item.state.toLowerCase();
+        if (code === upperQ) return 1;
+        if (code.startsWith(upperQ)) return 2;
+        if (city.startsWith(lowerQ)) return 3;
+        if (code.includes(upperQ)) return 4;
+        if (city.includes(lowerQ) || origin.includes(lowerQ) || state.includes(lowerQ)) return 5;
+        return 999;
+      }
+
+      function searchPlates(q) {
+        const pool = getFilteredPool();
+        if (!q.trim()) return pool;
+        return pool
+          .map(item => ({ item, score: scoreMatch(item, q) }))
+          .filter(x => x.score < 999)
+          .sort((a, b) => a.score - b.score || a.item.code.localeCompare(b.item.code, "sv"))
+          .map(x => x.item);
+      }
+
+      function saveRecent(code) {
+        recentSearches = [code, ...recentSearches.filter(c => c !== code)].slice(0, 5);
+        try {
+          localStorage.setItem("de_plates_recent", JSON.stringify(recentSearches));
+        } catch (e) {}
+        renderRecent();
+      }
+
+      function renderRecent() {
+        recentContainer.innerHTML = recentSearches.map(code => `
+          <button
+            type="button"
+            data-recent-code="${code}"
+            class="bg-light-surface text-light-on-surface border border-light-outline-variant rounded-none px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-light-outline hover:bg-light-surface-container-low"
+          >
+            <span class="font-plate font-bold">${code}</span>
+          </button>
+        `).join("");
+      }
+
+      function renderAutocomplete() {
+        const q = searchQuery.trim();
+        if (!q || activeTab !== "search") {
+          autocompleteList.classList.add("hidden");
+          searchInput.setAttribute("aria-expanded", "false");
+          activeIndex = -1;
+          return;
+        }
+        const matches = searchPlates(q).slice(0, 6);
+        if (!matches.length) {
+          autocompleteList.classList.add("hidden");
+          searchInput.setAttribute("aria-expanded", "false");
+          return;
+        }
+        autocompleteList.innerHTML = matches.map((item, idx) => `
+          <li
+            role="option"
+            id="ac-opt-${idx}"
+            data-code="${item.code}"
+            aria-selected="${idx === activeIndex}"
+            class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer ${idx === activeIndex ? "bg-light-primary-container text-light-on-primary-container" : "bg-light-surface text-light-on-surface hover:bg-light-surface-container-low"}"
+          >
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-plate text-plate-sm font-bold min-w-[44px]">${item.code}</span>
+              <span class="font-title text-title-md">— ${item.city}</span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant">${item.state}</span>
+          </li>
+        `).join("");
+        autocompleteList.classList.remove("hidden");
+        searchInput.setAttribute("aria-expanded", "true");
+      }
+
+      function renderPlateRow(item) {
+        const isExpanded = expandedCode === item.code;
+        const mapUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(item.city + ", Germany")}`;
+        return `
+          <li data-row-code="${item.code}">
+            <button
+              type="button"
+              data-toggle-code="${item.code}"
+              aria-expanded="${isExpanded}"
+              class="w-full min-h-[56px] px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg text-left ${isExpanded ? "bg-light-surface-container-low" : "bg-light-surface"} hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+            >
+              <div class="flex items-center gap-gutter-lg min-w-0">
+                <span class="inline-flex items-stretch border-2 border-light-outline bg-plate-bg shrink-0 h-8">
+                  <span class="w-2 bg-euroband shrink-0" aria-hidden="true"></span>
+                  <span class="px-gutter-sm flex items-center justify-center font-plate text-plate-sm text-plate-ink min-w-[48px]" data-design-text-token="plate-sm">${item.code}</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${item.city}</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${item.origin} · ${item.type}</span>
+                </div>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant shrink-0 text-right" data-design-text-token="body-sm">${item.state}</span>
+            </button>
+            ${isExpanded ? `
+              <div class="border-t border-light-outline-variant bg-light-surface-container-low px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+                  <!-- Realistic German Plate Preview -->
+                  <div class="inline-flex items-stretch border-2 border-light-outline bg-plate-bg h-16">
+                    <div class="w-7 bg-euroband text-light-on-primary flex flex-col items-center justify-end pb-gutter-xs shrink-0">
+                      <span class="font-label text-label-sm font-bold leading-none">D</span>
+                    </div>
+                    <div class="px-gutter-lg flex items-center gap-gutter-md">
+                      <span class="font-plate text-plate-lg text-plate-ink" data-design-text-token="plate-lg">${item.code}</span>
+                      <span class="w-5 h-5 border border-light-outline-variant bg-light-surface flex items-center justify-center font-label text-label-sm text-light-on-surface" title="Kontrollmärke">§</span>
+                      <span class="font-plate text-plate-lg text-light-on-surface-variant" data-design-text-token="plate-lg">AB 123</span>
+                    </div>
+                  </div>
+                  <a
+                    href="${mapUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm hover:bg-light-primary-container transition-colors duration-state-change ease-state-change"
+                  >
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+                    <span>Visa på karta →</span>
+                  </a>
+                </div>
+                <div class="grid grid-cols-3 gap-gutter-lg border-t border-light-outline-variant pt-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Förkortning</span>
+                    <span class="font-plate text-plate-sm text-light-on-surface">${item.code}</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Typ</span>
+                    <span class="font-body text-body-sm text-light-on-surface">${item.type}</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Förbundsland</span>
+                    <span class="font-body text-body-sm text-light-on-surface">${item.state}</span>
+                  </div>
+                </div>
+              </div>
+            ` : ""}
+          </li>
+        `;
+      }
+
+      function renderAZBar(items, keyFn) {
+        const letters = Array.from(new Set(items.map(i => keyFn(i).charAt(0).toUpperCase()))).sort((a, b) => a.localeCompare(b, "sv"));
+        azBar.innerHTML = letters.map(l => `
+          <button
+            type="button"
+            data-jump-letter="${l}"
+            class="px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface bg-light-surface border border-light-outline-variant hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change ease-state-change"
+          >${l}</button>
+        `).join("");
+        azBar.classList.remove("hidden");
+        azBar.classList.add("flex");
+      }
+
+      function renderResults() {
+        azBar.classList.add("hidden");
+        azBar.classList.remove("flex");
+
+        if (activeTab === "states") {
+          const pool = getFilteredPool();
+          const grouped = {};
+          pool.forEach(p => {
+            grouped[p.state] = grouped[p.state] || [];
+            grouped[p.state].push(p);
+          });
+          const states = Object.keys(grouped).sort((a, b) => a.localeCompare(b, "sv"));
+          resultsCount.textContent = `${states.length} förbundsländer och kategorier`;
+          resultsList.innerHTML = states.map(st => `
+            <li class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between">
+                <span class="font-title text-title-md text-light-on-surface">${st}</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">${grouped[st].length} koder</span>
+              </div>
+              <div class="flex flex-wrap gap-gutter-xs">
+                ${grouped[st].map(item => `
+                  <button
+                    type="button"
+                    data-select-state-code="${item.code}"
+                    class="px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary font-plate text-label-sm text-light-on-surface"
+                  >${item.code} · ${item.city}</button>
+                `).join("")}
+              </div>
+            </li>
+          `).join("");
+          return;
+        }
+
+        let list = [];
+        if (activeTab === "search") {
+          list = searchPlates(searchQuery);
+          resultsCount.textContent = searchQuery.trim()
+            ? `${list.length} träffar för "${searchQuery.trim()}"`
+            : `Visar ${list.length} vanliga och utvalda koder`;
+        } else if (activeTab === "codes") {
+          list = [...getFilteredPool()].sort((a, b) => a.code.localeCompare(b.code, "sv"));
+          resultsCount.textContent = `${list.length} förkortningar (A–Ö)`;
+          renderAZBar(list, i => i.code);
+        } else if (activeTab === "cities") {
+          list = [...getFilteredPool()].sort((a, b) => a.city.localeCompare(b.city, "sv"));
+          resultsCount.textContent = `${list.length} städer och distrikt (A–Ö)`;
+          renderAZBar(list, i => i.city);
+        }
+
+        if (!list.length) {
+          resultsList.innerHTML = `
+            <li class="p-gutter-xl text-center">
+              <p class="font-body text-body-md text-light-on-surface-variant">Inga träffar för "${searchQuery.trim()}". Kontrollera förkortningen eller byt filter.</p>
+            </li>
+          `;
+          return;
+        }
+
+        resultsList.innerHTML = list.map(renderPlateRow).join("");
+      }
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        clearBtn.classList.toggle("hidden", !searchQuery);
+        clearBtn.classList.toggle("inline-flex", !!searchQuery);
+        if (activeTab !== "search") switchTab("search");
+        renderAutocomplete();
+        renderResults();
+      });
+
+      searchInput.addEventListener("keydown", (e) => {
+        const opts = Array.from(autocompleteList.querySelectorAll('[role="option"]'));
+        if (!opts.length) return;
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          activeIndex = (activeIndex + 1) % opts.length;
+          renderAutocomplete();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          activeIndex = (activeIndex - 1 + opts.length) % opts.length;
+          renderAutocomplete();
+        } else if (e.key === "Enter" && activeIndex >= 0) {
+          e.preventDefault();
+          const code = opts[activeIndex].getAttribute("data-code");
+          selectCode(code);
+        } else if (e.key === "Escape") {
+          autocompleteList.classList.add("hidden");
+        }
+      });
+
+      function selectCode(code) {
+        searchQuery = code;
+        searchInput.value = code;
+        clearBtn.classList.remove("hidden");
+        clearBtn.classList.add("inline-flex");
+        expandedCode = code;
+        saveRecent(code);
+        autocompleteList.classList.add("hidden");
+        renderResults();
+      }
+
+      clearBtn.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        clearBtn.classList.add("hidden");
+        clearBtn.classList.remove("inline-flex");
+        autocompleteList.classList.add("hidden");
+        renderResults();
+        searchInput.focus();
+      });
+
+      autocompleteList.addEventListener("click", (e) => {
+        const opt = e.target.closest("[data-code]");
+        if (opt) selectCode(opt.getAttribute("data-code"));
+      });
+
+      recentContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-recent-code]");
+        if (btn) {
+          switchTab("search");
+          selectCode(btn.getAttribute("data-recent-code"));
+        }
+      });
+
+      specialToggle.addEventListener("change", (e) => {
+        includeSpecial = e.target.checked;
+        renderAutocomplete();
+        renderResults();
+      });
+
+      azBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-jump-letter]");
+        if (!btn) return;
+        const letter = btn.getAttribute("data-jump-letter");
+        const keyFn = activeTab === "cities" ? (i => i.city) : (i => i.code);
+        const match = getFilteredPool().find(i => keyFn(i).toUpperCase().startsWith(letter));
+        if (match) {
+          const row = resultsList.querySelector(`[data-row-code="${match.code}"]`);
+          if (row) row.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+
+      resultsList.addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest("[data-toggle-code]");
+        if (toggleBtn) {
+          const code = toggleBtn.getAttribute("data-toggle-code");
+          expandedCode = expandedCode === code ? null : code;
+          renderResults();
+          return;
+        }
+        const stateBtn = e.target.closest("[data-select-state-code]");
+        if (stateBtn) {
+          switchTab("search");
+          selectCode(stateBtn.getAttribute("data-select-state-code"));
+        }
+      });
+
+      function switchTab(tab) {
+        activeTab = tab;
+        tabButtons.forEach(btn => {
+          const isSel = btn.getAttribute("data-tab") === tab;
+          btn.setAttribute("aria-selected", String(isSel));
+          btn.setAttribute("tabindex", isSel ? "0" : "-1");
+          btn.classList.toggle("bg-light-primary", isSel);
+          btn.classList.toggle("text-light-on-primary", isSel);
+          btn.classList.toggle("bg-light-surface", !isSel);
+          btn.classList.toggle("text-light-on-surface", !isSel);
+        });
+        renderAutocomplete();
+        renderResults();
+      }
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+
+      renderRecent();
+      renderResults();
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- Tyska registreringsskyltar (Mobil) -->
+<!DOCTYPE html><html lang="sv"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tyska registreringsskyltar — Mobil</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'euroband': '#003399',
+        'plate-ink': '#111111',
+        'plate-bg': '#FFFFFF',
+        'light-primary': '#003399',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF0FF',
+        'light-on-primary-container': '#00164E',
+        'light-secondary': '#525D85',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#111111',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#111111',
+        'light-surface-container-low': '#F8F9FA',
+        'light-surface-container': '#F3F4F5',
+        'light-surface-container-high': '#E7E8E9',
+        'light-on-surface-variant': '#6B7280',
+        'light-outline': '#111111',
+        'light-outline-variant': '#D1D5DB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'full': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'plate': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'plate-sm': ['14px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'plate-lg': ['32px', { lineHeight: '36px', letterSpacing: '2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] w-full px-page-margin py-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Top Bar -->
+    <header class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+      <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Tyska registreringsskyltar</h1>
+      <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">700+ koder</span>
+    </header>
+
+    <!-- 2. Search & Autocomplete Section (Anchored at Top) -->
+    <section aria-label="Sök registreringsskylt" class="sticky top-0 z-20 bg-light-background pb-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="relative w-full">
+        <label for="plate-search" class="sr-only">Sök förkortning eller stad</label>
+        <div class="relative flex items-center w-full bg-light-surface border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary rounded-none">
+          <span aria-hidden="true" class="pl-gutter-md text-light-on-surface-variant flex items-center">
+            <span class="material-symbols-outlined text-headline-sm">search</span>
+          </span>
+          <input id="plate-search" type="text" autofocus autocomplete="off" spellcheck="false" placeholder="Sök kod (HL, M) eller stad..." class="w-full bg-transparent border-0 rounded-none px-gutter-sm py-gutter-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none min-h-[48px]" aria-autocomplete="list" aria-controls="autocomplete-list" aria-expanded="false">
+          <button id="clear-search-btn" type="button" aria-label="Rensa sökning" class="hidden items-center justify-center w-12 h-12 text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container rounded-none">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <ul id="autocomplete-list" role="listbox" aria-label="Sökförslag" class="hidden absolute left-0 right-0 top-full z-30 bg-light-surface border-x border-b border-light-outline-variant divide-y divide-light-outline-variant rounded-none"></ul>
+      </div>
+
+      <!-- Recent Searches -->
+      <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant shrink-0 mr-gutter-xs" data-design-text-token="label-sm">Senaste:</span>
+        <div id="recent-searches" class="flex items-center gap-gutter-xs"></div>
+      </div>
+    </section>
+
+    <!-- 3. Navigation Tabs & Filtering -->
+    <section aria-label="Navigering och filter" class="flex flex-col gap-gutter-sm">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+        <div role="tablist" aria-label="Vyer" class="grid grid-cols-2 border border-light-outline-variant bg-light-surface">
+          <button role="tab" id="tab-search" data-tab="search" aria-selected="true" aria-controls="panel-main" tabindex="0" class="min-h-[44px] px-gutter-sm py-gutter-sm bg-light-primary text-light-on-primary border-r border-b border-light-outline-variant rounded-none font-label text-label-md text-center">
+            <span data-design-text-token="label-md">Sök</span>
+          </button>
+          <button role="tab" id="tab-codes" data-tab="codes" aria-selected="false" aria-controls="panel-main" tabindex="-1" class="min-h-[44px] px-gutter-sm py-gutter-sm bg-light-surface text-light-on-surface border-b border-light-outline-variant rounded-none font-label text-label-md text-center">
+            <span data-design-text-token="label-md">Förkortningar (A–Ö)</span>
+          </button>
+          <button role="tab" id="tab-cities" data-tab="cities" aria-selected="false" aria-controls="panel-main" tabindex="-1" class="min-h-[44px] px-gutter-sm py-gutter-sm bg-light-surface text-light-on-surface border-r border-light-outline-variant rounded-none font-label text-label-md text-center">
+            <span data-design-text-token="label-md">Städer (A–Ö)</span>
+          </button>
+          <button role="tab" id="tab-states" data-tab="states" aria-selected="false" aria-controls="panel-main" tabindex="-1" class="min-h-[44px] px-gutter-sm py-gutter-sm bg-light-surface text-light-on-surface rounded-none font-label text-label-md text-center">
+            <span data-design-text-token="label-md">Förbundsländer</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-sm border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm">
+        <span id="results-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Populära koder</span>
+        <label class="inline-flex items-center gap-gutter-xs cursor-pointer select-none shrink-0">
+          <input id="special-filter-toggle" type="checkbox" checked class="w-4 h-4 rounded-none border-light-outline-variant text-light-primary focus:ring-light-primary focus:ring-offset-0">
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Specialkoder</span>
+        </label>
+      </div>
+
+      <nav id="az-index-bar" aria-label="Hoppa till bokstav" class="hidden bg-light-surface border border-light-outline-variant p-gutter-xs flex-wrap gap-gutter-xs"></nav>
+    </section>
+
+    <!-- 4. Rich Result Rows -->
+    <main id="panel-main" role="tabpanel" aria-labelledby="tab-search" class="flex flex-col">
+      <ul id="results-list" data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="border border-light-outline-variant divide-y divide-light-outline-variant bg-light-surface"></ul>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const PLATES = [
+        { code: "B", city: "Berlin", origin: "Berlin", type: "Stadtkreis", state: "Berlin", special: false },
+        { code: "M", city: "München", origin: "Landeshauptstadt München", type: "Stadtkreis", state: "Bayern", special: false },
+        { code: "HH", city: "Hamburg", origin: "Hansestadt Hamburg", type: "Stadtkreis", state: "Hamburg", special: false },
+        { code: "HL", city: "Lübeck", origin: "Hansestadt Lübeck", type: "Stadtkreis", state: "Schleswig-Holstein", special: false },
+        { code: "K", city: "Köln", origin: "Stadt Köln", type: "Stadtkreis", state: "Nordrhein-Westfalen", special: false },
+        { code: "F", city: "Frankfurt am Main", origin: "Stadt Frankfurt", type: "Stadtkreis", state: "Hessen", special: false },
+        { code: "S", city: "Stuttgart", origin: "Landeshauptstadt Stuttgart", type: "Stadtkreis", state: "Baden-Württemberg", special: false },
+        { code: "D", city: "Düsseldorf", origin: "Landeshauptstadt Düsseldorf", type: "Stadtkreis", state: "Nordrhein-Westfalen", special: false },
+        { code: "HB", city: "Bremen", origin: "Hansestadt Bremen", type: "Stadtkreis", state: "Bremen", special: false },
+        { code: "DD", city: "Dresden", origin: "Landeshauptstadt Dresden", type: "Stadtkreis", state: "Sachsen", special: false },
+        { code: "L", city: "Leipzig", origin: "Stadt Leipzig", type: "Stadtkreis", state: "Sachsen", special: false },
+        { code: "H", city: "Hannover", origin: "Region Hannover", type: "Landkreis", state: "Niedersachsen", special: false },
+        { code: "N", city: "Nürnberg", origin: "Stadt Nürnberg", type: "Stadtkreis", state: "Bayern", special: false },
+        { code: "DO", city: "Dortmund", origin: "Stadt Dortmund", type: "Stadtkreis", state: "Nordrhein-Westfalen", special: false },
+        { code: "KI", city: "Kiel", origin: "Landeshauptstadt Kiel", type: "Stadtkreis", state: "Schleswig-Holstein", special: false },
+        { code: "FL", city: "Flensburg", origin: "Stadt Flensburg", type: "Stadtkreis", state: "Schleswig-Holstein", special: false },
+        { code: "HRO", city: "Rostock", origin: "Hansestadt Rostock", type: "Stadtkreis", state: "Mecklenburg-Vorpommern", special: false },
+        { code: "Y", city: "Bundeswehr", origin: "Tysklands väpnade styrkor", type: "Specialkod", state: "Federal", special: true },
+        { code: "BD", city: "Förbundsmyndigheter", origin: "Bundesdienst", type: "Specialkod", state: "Federal", special: true },
+        { code: "BER", city: "Bernau bei Berlin", origin: "Återinförd kod (2013)", type: "Återinförd kod", state: "Brandenburg", special: true }
+      ];
+
+      let activeTab = "search";
+      let searchQuery = "";
+      let includeSpecial = true;
+      let expandedCode = "HL";
+      let recentSearches = ["HL", "M", "B", "HH"];
+
+      const searchInput = document.getElementById("plate-search");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const autocompleteList = document.getElementById("autocomplete-list");
+      const recentContainer = document.getElementById("recent-searches");
+      const resultsList = document.getElementById("results-list");
+      const resultsCount = document.getElementById("results-count");
+      const specialToggle = document.getElementById("special-filter-toggle");
+      const azBar = document.getElementById("az-index-bar");
+      const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+
+      function getFilteredPool() {
+        return includeSpecial ? PLATES : PLATES.filter(p => !p.special);
+      }
+
+      function searchPlates(q) {
+        const pool = getFilteredPool();
+        const lower = q.trim().toLowerCase();
+        const upper = q.trim().toUpperCase();
+        if (!lower) return pool;
+        return pool.filter(i =>
+          i.code.toUpperCase().includes(upper) ||
+          i.city.toLowerCase().includes(lower) ||
+          i.state.toLowerCase().includes(lower)
+        ).sort((a, b) => (a.code === upper ? -1 : b.code === upper ? 1 : a.code.localeCompare(b.code, "sv")));
+      }
+
+      function renderRecent() {
+        recentContainer.innerHTML = recentSearches.map(code => `
+          <button
+            type="button"
+            data-recent-code="${code}"
+            class="bg-light-surface text-light-on-surface border border-light-outline-variant rounded-none px-gutter-sm py-gutter-xs font-plate text-label-sm shrink-0"
+          >${code}</button>
+        `).join("");
+      }
+
+      function renderPlateRow(item) {
+        const isExpanded = expandedCode === item.code;
+        const mapUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(item.city + ", Germany")}`;
+        return `
+          <li data-row-code="${item.code}">
+            <button
+              type="button"
+              data-toggle-code="${item.code}"
+              aria-expanded="${isExpanded}"
+              class="w-full min-h-[56px] px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-md text-left ${isExpanded ? "bg-light-surface-container-low" : "bg-light-surface"}"
+            >
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="inline-flex items-stretch border-2 border-light-outline bg-plate-bg shrink-0 h-8">
+                  <span class="w-1.5 bg-euroband shrink-0" aria-hidden="true"></span>
+                  <span class="px-gutter-sm flex items-center justify-center font-plate text-plate-sm text-plate-ink min-w-[40px]" data-design-text-token="plate-sm">${item.code}</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${item.city}</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">${item.origin}</span>
+                </div>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant shrink-0 text-right" data-design-text-token="body-sm">${item.state}</span>
+            </button>
+            ${isExpanded ? `
+              <div class="border-t border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+                <div class="inline-flex items-stretch border-2 border-light-outline bg-plate-bg h-14 self-start">
+                  <div class="w-6 bg-euroband text-light-on-primary flex flex-col items-center justify-end pb-gutter-xs shrink-0">
+                    <span class="font-label text-label-sm font-bold leading-none">D</span>
+                  </div>
+                  <div class="px-gutter-md flex items-center gap-gutter-sm">
+                    <span class="font-plate text-headline-lg text-plate-ink">${item.code}</span>
+                    <span class="w-4 h-4 border border-light-outline-variant bg-light-surface flex items-center justify-center font-label text-label-sm text-light-on-surface">§</span>
+                    <span class="font-plate text-headline-lg text-light-on-surface-variant">AB 123</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant pt-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">${item.type} · ${item.state}</span>
+                  <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-light-primary">Visa på karta →</a>
+                </div>
+              </div>
+            ` : ""}
+          </li>
+        `;
+      }
+
+      function renderResults() {
+        azBar.classList.add("hidden");
+        azBar.classList.remove("flex");
+        let list = searchPlates(searchQuery);
+        if (activeTab === "codes") {
+          list = [...getFilteredPool()].sort((a, b) => a.code.localeCompare(b.code, "sv"));
+          resultsCount.textContent = `${list.length} förkortningar`;
+        } else if (activeTab === "cities") {
+          list = [...getFilteredPool()].sort((a, b) => a.city.localeCompare(b.city, "sv"));
+          resultsCount.textContent = `${list.length} städer`;
+        } else {
+          resultsCount.textContent = searchQuery ? `${list.length} träffar` : `${list.length} koder`;
+        }
+        resultsList.innerHTML = list.map(renderPlateRow).join("");
+      }
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        clearBtn.classList.toggle("hidden", !searchQuery);
+        clearBtn.classList.toggle("inline-flex", !!searchQuery);
+        renderResults();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        clearBtn.classList.add("hidden");
+        renderResults();
+      });
+
+      recentContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-recent-code]");
+        if (btn) {
+          searchQuery = btn.getAttribute("data-recent-code");
+          searchInput.value = searchQuery;
+          expandedCode = searchQuery;
+          clearBtn.classList.remove("hidden");
+          clearBtn.classList.add("inline-flex");
+          renderResults();
+        }
+      });
+
+      specialToggle.addEventListener("change", (e) => {
+        includeSpecial = e.target.checked;
+        renderResults();
+      });
+
+      resultsList.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-toggle-code]");
+        if (btn) {
+          const code = btn.getAttribute("data-toggle-code");
+          expandedCode = expandedCode === code ? null : code;
+          renderResults();
+        }
+      });
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.getAttribute("data-tab");
+          tabButtons.forEach(b => {
+            const sel = b === btn;
+            b.setAttribute("aria-selected", String(sel));
+            b.classList.toggle("bg-light-primary", sel);
+            b.classList.toggle("text-light-on-primary", sel);
+            b.classList.toggle("bg-light-surface", !sel);
+            b.classList.toggle("text-light-on-surface", !sel);
+          });
+          renderResults();
+        });
+      });
+
+      renderRecent();
+      renderResults();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-euroband: #003399;
+  --color-plate-ink: #111111;
+  --color-plate-bg: #FFFFFF;
+  --color-light-primary: #003399;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #EFF0FF;
+  --color-light-on-primary-container: #00164E;
+  --color-light-background: #F8F9FA;
+  --color-light-on-background: #111111;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #111111;
+  --color-light-surface-container-low: #F8F9FA;
+  --color-light-surface-container: #F3F4F5;
+  --color-light-surface-container-high: #E7E8E9;
+  --color-light-on-surface-variant: #6B7280;
+  --color-light-outline: #111111;
+  --color-light-outline-variant: #D1D5DB;
+
+  --font-headline: "Afacad Flux", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-plate: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-none: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-full: 0px;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-radius: 0px;
+  }
+
+  html {
+    background-color: #F8F9FA;
+    color: #111111;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Custom crisp 0px checkbox styling matching Swiss modernist aesthetic */
+input[type="checkbox"].swiss-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #6B7280;
+  background-color: #FFFFFF;
+  border-radius: 0px;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 100ms ease-out, border-color 100ms ease-out;
+}
+
+input[type="checkbox"].swiss-checkbox:checked {
+  background-color: #003399;
+  border-color: #003399;
+}
+
+input[type="checkbox"].swiss-checkbox:checked::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #FFFFFF;
+  border-bottom: 2px solid #FFFFFF;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+input[type="checkbox"].swiss-checkbox:focus-visible {
+  outline: 2px solid #003399;
+  outline-offset: 2px;
+}
